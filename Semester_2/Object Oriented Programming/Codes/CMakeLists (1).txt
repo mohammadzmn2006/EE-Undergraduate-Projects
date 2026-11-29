@@ -1,0 +1,46 @@
+cmake_minimum_required(VERSION 3.29)
+project(untitled42)
+
+set(CMAKE_CXX_STANDARD 20)
+
+# مسیر نصب Qt
+set(CMAKE_PREFIX_PATH "C:/Qt/6.9.1/mingw_64/lib/cmake")
+
+# فعال‌سازی ویژگی‌های اتوماتیک Qt
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+set(CMAKE_AUTOUIC ON)
+
+# لود کتابخانه‌های Qt6
+find_package(Qt6 REQUIRED COMPONENTS Widgets Charts)
+
+
+
+# منابع پروژه
+set(SOURCES
+        main.cpp
+        MainWindow.cpp
+)
+
+set(HEADERS
+        MainWindow.h
+)
+
+set(RESOURCES
+        resources.qrc
+)
+message(STATUS "Qt6 Charts include dir: ${Qt6Charts_INCLUDE_DIRS}")
+message(STATUS "Qt6 Charts library: ${Qt6Charts_LIBRARIES}")
+# اضافه کردن فایل اجرایی
+add_executable(${PROJECT_NAME}
+        ${SOURCES}
+        ${HEADERS}
+        ${RESOURCES}
+)
+
+# لینک کردن کتابخانه‌ها
+target_link_libraries(${PROJECT_NAME} PRIVATE Qt6::Widgets Qt6::Charts)
+target_link_libraries(${PROJECT_NAME}
+        PRIVATE Qt6::Widgets
+        PRIVATE Qt6::Charts
+)

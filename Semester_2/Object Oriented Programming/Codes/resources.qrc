@@ -1,0 +1,12 @@
+<RCC>
+  <qresource prefix="/resources">
+    <file>resources/resistor.png</file>
+    <file>resources/capacitor.png</file>
+    <file>resources/inductor.png</file>
+    <file>resources/vsource.png</file>
+    <file>resources/voltage_probe.png</file>
+    <file>resources/current_probe.png</file>
+    <file>resources/power_probe.png</file>
+
+  </qresource>
+</RCC>
