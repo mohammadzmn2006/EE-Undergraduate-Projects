@@ -13,13 +13,10 @@ Design and gate/component-level implementation of **16-PARS**, a custom **16-bit
 
 ```text
 .
-├── <CPU_Top>.dig       # Top-level 16-PARS processor schematic (matching the mandatory pin contract)
-├── *.dig               # Hierarchical subcircuits (ALU, Register File, Control Unit, Condition Evaluator, etc.)
-├── CS_Project (1).pdf  # Official ISA manual, microarchitecture guide & pin contract (Persian, 32 pages)
+├── 403110109_CPU (1).zip   # Archive containing the complete single-file 16-PARS Digital schematic (.dig)
+├── CS_Project (1).pdf      # Official ISA manual, microarchitecture guide & pin contract (Persian, 32 pages)
 └── README.md
 ```
-
-> **Note:** Replace `<CPU_Top>.dig` above with your exact top-level `.dig` filename. Keep all imported subcircuit `.dig` files in the same directory—Digital resolves subcircuit imports by filename rather than path.
 
 ---
 
@@ -185,8 +182,8 @@ Done: SW   R2, 0(R0)     ; DMEM[0] = 55
 ## Running & Simulating
 
 1. Install **Java Runtime Environment (JRE 8+)** and download **[Digital](https://github.com/hneemann/Digital/releases)**.
-2. Open the top-level `.dig` file in Digital (with all helper `.dig` subcircuits located in the same folder).
-3. Load assembled 16-bit machine code into `IMEM` (or run automated Digital `.dig` test benches via Digital's CLI), pulse `RESET = 1` on a rising `CLK` edge, then set `RESET = 0` and step `CLK` to observe `PC_OUT`, `IR_OUT`, `FLAGS_OUT`, `DBG_ROUT`, and `DBG_MOUT`.
+2. Extract the `.dig` processor file from `403110109_CPU (1).zip` and open it directly in Digital.
+3. Load assembled 16-bit machine code into `IMEM` (or run automated Digital test benches via Digital's CLI), pulse `RESET = 1` on a rising `CLK` edge, then set `RESET = 0` and step `CLK` to observe `PC_OUT`, `IR_OUT`, `FLAGS_OUT`, `DBG_ROUT`, and `DBG_MOUT`.
 
 ---
 
