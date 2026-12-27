@@ -21,7 +21,7 @@ This repository archives my undergraduate coursework, simulations, and engineeri
 │   └── Object Oriented Programming/
 ├── Semester_3/
 │   ├── Electronic_1/
-│   └── Probability & Statics/
+│   └── Probability & Statistics/
 └── Semester_4/
     ├── Computer_Structure/
     ├── Electronic_2/
