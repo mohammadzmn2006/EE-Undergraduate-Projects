@@ -1,10 +1,12 @@
-# Cshir — Lightweight C++ Desktop IDE (Basic Programming Final Project)
+# Mini-CLion — CLion-Inspired Lightweight C++ Desktop IDE
 
 **Course:** Basic Programming (C++)  
 **Institution:** Department of Electrical Engineering, Sharif University of Technology  
 **Term:** Fall 2024 (Fall 1403)
 
-**Cshir** is a desktop C++ Integrated Development Environment built from scratch in **C++** using **SDL2**, **SDL2_ttf**, and the **Win32 API**. It implements all three phases of the course final project specification: a graphical syntax-highlighted code editor with file management, keyboard shortcuts and auto-completion, and a pre-compile static analyzer with code-optimization suggestions and `g++` build/run integration.
+A lightweight, **CLion-inspired** desktop C++ Integrated Development Environment built from scratch in **C++** using **SDL2**, **SDL2_ttf**, and the **Win32 API**. As outlined in the course project handbook (which uses **CLion** as the reference IDE), this project implements a simplified CLion-like counterpart covering all three project phases: a syntax-highlighted code editor with file management, keyboard shortcuts and auto-completion, and a pre-compile static analyzer with code-optimization hints and `g++` build/run integration.
+
+> *Educational project inspired by JetBrains CLion; built independently for coursework and not affiliated with or endorsed by JetBrains.*
 
 ---
 
@@ -12,8 +14,8 @@
 
 ```text
 .
-├── main (3).cpp      # Full Cshir IDE implementation (1,975 lines, all 3 phases)
-├── project (1).zip   # Contains project.pdf (33-page Persian handbook), TextEditor.cpp, and compiler.cpp
+├── main (3).cpp      # Full Mini-CLion IDE implementation (1,975 lines, all 3 phases)
+├── project (1).zip   # Archive containing project.pdf (33-page Persian handbook), TextEditor.cpp (240 lines), and compiler.cpp (108 lines)
 └── README.md
 ```
 
@@ -24,8 +26,8 @@
 ## Implemented Features (`main (3).cpp`)
 
 ### 1. Graphical Editor & Syntax Highlighting
-- **SDL2 GUI Window (`800×600`):** Window titled `Cshir` with blinking cursor (`500 ms`), smooth mouse-wheel scrolling, and automatic scroll-to-cursor tracking (`ensureLastLineVisible`).
-- **Dual Theme Modes (Dark / Light):** Toggleable via **View → Mode** (defaults to Dark Mode), using VS Code–inspired RGB palettes defined in the course specification.
+- **SDL2 GUI Window (`800×600`):** Custom desktop editor window with a blinking cursor (`500 ms`), mouse-wheel scrolling, and automatic scroll-to-cursor tracking (`ensureLastLineVisible`).
+- **Dual Theme Modes (Dark / Light):** Toggleable via **View → Mode** (defaults to Dark Mode), using VS Code–inspired RGB palettes specified in the project handbook.
 - **Syntax Highlighting (`renderTextWithSyntaxHighlighting`):** Colorizes `#include` directives, single-line comments (`//`), string/character literals (`"..."`, `'...'`), brackets (`()`, `{}`, `[]`), keywords, data types, numeric literals, and operators.
 - **GUI Menu Bar & File Sidebar:**
   - **File:** `P New` (reset editor buffer), `P Save`, `Exit`
@@ -58,17 +60,17 @@ Triggered from **Debug&Compile**, the analyzer inspects the editor buffer and re
 - **Invalid Operators (`checkInvalidOperators`):** Regex detection for malformed operators (e.g., `+++`, `---`, `**`, `+==`, `<<>`).
 - **Missing Semicolons (`checkSemicolon` / `needsSemicolon`):** Flags statements requiring a trailing `;`.
 - **String Quote Validation (`checkStringDefinitions`):** Flags unquoted `string` assignments.
-- **Typo Detection (`find_misspelled_words`):** Suggests fixes for adjacent/pairwise character-swap typos in known C/C++ keywords and functions.
-- **Function & Type Checks (`checkDataTypeFunctionErrors`, `extractIdentifiers`, `validateFunctionCalls`):** Flags misused data types before built-in names and verifies argument counts for user-defined functions declared before `main()`.
+- **Typo Detection (`find_misspelled_words`):** Suggests fixes for pairwise character-swap typos in known C/C++ keywords and functions.
+- **Function & Type Checks (`checkDataTypeFunctionErrors`, `extractIdentifiers`, `validateFunctionCalls`):** Flags misused data types before built-in names and checks argument counts for user-defined functions declared before `main()`.
 - **Missing Header Checks:** Detects usage of `iostream`, `cmath`, `vector`, `map`, `set`, and `string` symbols without matching `#include` (recognizes `<bits/stdc++.h>`).
 - **Code Optimization Suggestions:**
   - `suggestSwitchCaseOptimization`: Recommends converting sequential `if / else if (var == k)` chains (≥ 3 branches) into a `switch-case` block.
   - `suggestForLoopOptimization`: Recommends replacing consecutive `cout << k << endl;` statements (≥ 3 lines) with a `for` loop.
 
-### 4. Standalone Helper Files
-- **`compiler.cpp`:** Minimal interactive CLI shell (`IDE> `) supporting `compile <filename>`, `run`, `runw`, `debug <filename>` (line-numbered preview), and `exit`.
-- **`TextEditor.cpp`:** Starter SDL2 editor template referenced in Section 2.9 of `project.pdf`.
-- **`project.pdf`:** Full 33-page Persian specification handbook covering Phases 1–3 and the GCC/Win32 appendix.
+### 4. Supporting Files (Inside `project (1).zip`)
+- **`project.pdf`:** Official 33-page Persian specification handbook covering Phases 1–3, syntax color palettes, and the GCC/Win32 appendix.
+- **`TextEditor.cpp`:** Official starter SDL2 text editor template referenced in Section 2.9 of `project.pdf`.
+- **`compiler.cpp`:** Standalone interactive CLI shell (`IDE> `) supporting `compile <filename>`, `run`, `runw`, `debug <filename>` (line-numbered preview), and `exit`.
 
 ---
 
@@ -81,11 +83,11 @@ Triggered from **Debug&Compile**, the analyzer inspects the editor buffer and re
 
 ### Compile Commands
 ```bash
-# Main Cshir IDE
-g++ "main (3).cpp" -o cshir.exe -lmingw32 -lSDL2main -lSDL2 -lSDL2_ttf
-./cshir.exe
+# Main Mini-CLion IDE
+g++ "main (3).cpp" -o mini_clion.exe -lmingw32 -lSDL2main -lSDL2 -lSDL2_ttf
+./mini_clion.exe
 
-# Optional standalone CLI compiler wrapper
+# Optional standalone CLI compiler wrapper (after extracting project (1).zip)
 g++ compiler.cpp -o compiler.exe
 ./compiler.exe
 ```
@@ -96,5 +98,4 @@ g++ compiler.cpp -o compiler.exe
 ## Environment Notes & Known Limitations
 - **Font & Icon Paths:** `main (3).cpp` loads `C:\Windows\Fonts\consola.ttf` (required) and `C:/Users/IT/Downloads/logo.bmp` (optional window icon; missing icon logs a warning without crashing). Update these paths for your machine if needed.
 - **File Save Location:** Files are saved directly to the Windows Desktop as `<filename>.cpp`.
-- **Disabled / Partial Items:** `checkUndefinedVariables` is currently commented out in source; `Debug&Compile` displays the static analyzer `Errors` window (compilation runs via the **Run** button); repeated analyzer calls or edits may retain prior `recommendations` / `#include` tracking flags until restarted.
-- **Companion Starter Code:** `TextEditor.cpp` and `compiler.cpp` are retained for reference alongside the complete `main (3).cpp` implementation.
+- **Disabled / Partial Items:** `checkUndefinedVariables` is currently commented out in source; `Debug&Compile` opens the static analyzer `Errors` window (actual compilation runs via the **Run** button); repeated analyzer calls or edits may retain prior `recommendations` and `#include` tracking flags until restarted.
